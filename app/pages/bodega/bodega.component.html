@@ -1,0 +1,35 @@
+<h2 class="text-xl font-bold mb-4">Gestión de Bodega</h2>
+
+<form (submit)="guardar()" class="grid gap-2 mb-4">
+  <input [(ngModel)]="formData.Prod_id" name="Prod_id" placeholder="ID Producto" required class="border p-2" />
+  <input [(ngModel)]="formData.Bodega_stock" name="Bodega_stock" placeholder="Stock" required class="border p-2" />
+  <input [(ngModel)]="formData.Ubicacion" name="Ubicacion" placeholder="Ubicación" required class="border p-2" />
+  <button type="submit" class="bg-blue-500 text-white px-4 py-2 rounded">
+    {{ editingId ? 'Actualizar' : 'Guardar' }}
+  </button>
+  <button *ngIf="editingId" (click)="cancelar()" type="button" class="bg-gray-300 px-4 py-2 rounded">Cancelar</button>
+</form>
+
+<table class="w-full border">
+  <thead>
+    <tr class="bg-gray-200">
+      <th>ID</th>
+      <th>Producto</th>
+      <th>Stock</th>
+      <th>Ubicación</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let item of bodegaList" class="border-t">
+      <td>{{ item.Bodega_id }}</td>
+      <td>{{ item.Prod_id }}</td>
+      <td>{{ item.Bodega_stock }}</td>
+      <td>{{ item.Ubicacion }}</td>
+      <td>
+        <button (click)="editar(item)" class="bg-yellow-400 px-2 py-1 rounded">Editar</button>
+        <button (click)="eliminar(item.Bodega_id)" class="bg-red-500 text-white px-2 py-1 rounded ml-2">Eliminar</button>
+      </td>
+    </tr>
+  </tbody>
+</table>

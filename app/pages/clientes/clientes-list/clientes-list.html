@@ -1,0 +1,25 @@
+<p>clientes-list works!</p>
+<h2>Lista de Clientes</h2>
+<a routerLink="/clientes/nuevo">➕ Agregar Cliente</a>
+
+<table>
+  <tr>
+    <th>ID</th>
+    <th>Nombre</th>
+    <th>Apellido</th>
+    <th>Dirección</th>
+    <th>Teléfono</th>
+    <th>Acciones</th>
+  </tr>
+  <tr *ngFor="let cliente of clientes">
+    <td>{{ cliente.clien_id }}</td>
+    <td>{{ cliente.clien_nom }}</td>
+    <td>{{ cliente.clien_ape }}</td>
+    <td>{{ cliente.clien_direc }}</td>
+    <td>{{ cliente.clien_tel }}</td>
+    <td>
+      <a [routerLink]="['/clientes/editar', cliente.clien_id]">Editar</a>
+      <button (click)="eliminar(cliente.clien_id)">Eliminar</button>
+    </td>
+  </tr>
+</table>

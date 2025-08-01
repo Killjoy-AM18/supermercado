@@ -1,0 +1,16 @@
+<h2>{{ id ? 'Editar Cliente' : 'Agregar Cliente' }}</h2>
+<form (ngSubmit)="guardar()">
+  <label>Nombre:</label>
+  <input [(ngModel)]="cliente.clien_nom" name="clien_nom" required>
+
+  <label>Apellido:</label>
+  <input [(ngModel)]="cliente.clien_ape" name="clien_ape" required>
+
+  <label>Dirección:</label>
+  <input [(ngModel)]="cliente.clien_direc" name="clien_direc" required>
+
+  <label>Teléfono:</label>
+  <input [(ngModel)]="cliente.clien_tel" name="clien_tel" required>
+
+  <button type="submit">Guardar</button>
+</form>
